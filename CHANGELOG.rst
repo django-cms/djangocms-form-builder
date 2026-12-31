@@ -2,7 +2,7 @@
 Changelog
 =========
 
-0.8.1 (unreleased)
+0.8.1 (2026-12-31)
 ==================
 
 * security: Every uploaded file has to pass an upload validator, with or
