@@ -2,8 +2,8 @@
 Changelog
 =========
 
-unreleased
-==========
+0.8.1 (unreleased)
+==================
 
 * security: Every uploaded file has to pass an upload validator, with or
   without validation presets: django-filer's upload validation if filer is
