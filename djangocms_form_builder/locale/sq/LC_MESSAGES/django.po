@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-10 13:40+0200\n"
+"POT-Creation-Date: 2026-12-31 20:47+0100\n"
 "PO-Revision-Date: 2026-10-10 14:00+0200\n"
 "Last-Translator: \n"
 "Language-Team: Albanian\n"
@@ -17,69 +17,69 @@ msgstr ""
 msgid "No forms registered"
 msgstr "Nuk ka formularë të regjistruar"
 
-#: actions.py:53
+#: actions.py:52
 msgid "No actions registered"
 msgstr "Nuk ka veprime të regjistruara"
 
-#: actions.py:151
+#: actions.py:150
 msgid "Save form submission"
 msgstr "Ruaj dërgesën e formularit"
 
-#: actions.py:226
+#: actions.py:232
 #, python-format
 msgid "Please replace \"%s\" by a valid email address."
 msgstr "Ju lutemi zëvendësoni \"%s\" me një adresë email të vlefshme."
 
-#: actions.py:240
+#: actions.py:246
 msgid "Send email"
 msgstr "Dërgo email"
 
-#: actions.py:243
+#: actions.py:249
 #, python-format
 msgid "%(form_name)s form submission"
 msgstr "Dërgesë e formularit %(form_name)s"
 
-#: actions.py:246
+#: actions.py:252
 msgid "Mail recipients"
 msgstr "Marrësit e email-it"
 
-#: actions.py:252
+#: actions.py:258
 msgid "Space or newline separated list of email addresses."
 msgstr "Listë adresash email të ndara me hapësirë ose rresht të ri."
 
-#: actions.py:257
+#: actions.py:263
 msgid "Mail template set"
 msgstr "Grupi i shablloneve të email-it"
 
-#: actions.py:325
+#: actions.py:331
 msgid "Success message"
 msgstr "Mesazhi i suksesit"
 
-#: actions.py:335
+#: actions.py:341
 msgid "Message"
 msgstr "Mesazh"
 
-#: actions.py:337
+#: actions.py:343
 msgid "<p>Thank you for your submission.</p>"
 msgstr "<p>Faleminderit për dërgesën tuaj.</p>"
 
-#: actions.py:360
+#: actions.py:366
 msgid "Redirect after submission"
 msgstr "Ridrejtim pas dërgimit"
 
-#: actions.py:370
+#: actions.py:376
 msgid "Link"
 msgstr "Lidhje"
 
-#: actions.py:402
+#: actions.py:408
 msgid "Send confirmation email to submitter"
 msgstr "Dërgo email konfirmimi te dërguesi"
 
-#: actions.py:409
+#: actions.py:415
 msgid "Confirmation mail template set"
 msgstr "Grupi i shablloneve të email-it të konfirmimit"
 
-#: admin.py:53
+#: admin.py:57
 msgid "Uploaded files"
 msgstr "Skedarët e ngarkuar"
 
@@ -91,21 +91,21 @@ msgstr "Ndërtuesi i formularëve"
 msgid "No content in response form"
 msgstr "Nuk ka përmbajtje në formularin e përgjigjes"
 
-#: cms_plugins/ajax_plugins.py:263 entry_model.py:40 forms.py:101 models.py:24
-#: models.py:27
+#: cms_plugins/ajax_plugins.py:264 entry_model.py:40 forms.py:117 models.py:25
+#: models.py:28
 msgid "Form"
 msgstr "Formular"
 
-#: cms_plugins/ajax_plugins.py:316
+#: cms_plugins/ajax_plugins.py:317
 msgid "Actions"
 msgstr "Veprime"
 
-#: cms_plugins/ajax_plugins.py:325 cms_plugins/form_plugins.py:286
-#: models.py:533
+#: cms_plugins/ajax_plugins.py:326 cms_plugins/form_plugins.py:289
+#: models.py:538
 msgid "Captcha"
 msgstr "Captcha"
 
-#: cms_plugins/ajax_plugins.py:331
+#: cms_plugins/ajax_plugins.py:332
 #, python-brace-format
 msgid ""
 "<blockquote style=\"color: var(--error-fg);\">Please get a public and secret "
@@ -121,8 +121,8 @@ msgstr ""
 "<code>RECAPTCHA_PRIVATE_KEY</code>. Pa këta çelësa mbrojtja captcha nuk do "
 "të funksionojë.</blockquote>"
 
-#: cms_plugins/form_plugins.py:16 cms_plugins/form_plugins.py:213
-#: cms_plugins/form_plugins.py:264 cms_plugins/form_plugins.py:287
+#: cms_plugins/form_plugins.py:16 cms_plugins/form_plugins.py:216
+#: cms_plugins/form_plugins.py:267 cms_plugins/form_plugins.py:290
 msgid "Forms"
 msgstr "Formularë"
 
@@ -130,51 +130,51 @@ msgstr "Formularë"
 msgid "Settings"
 msgstr "Cilësime"
 
-#: cms_plugins/form_plugins.py:72
+#: cms_plugins/form_plugins.py:75
 msgid "Text"
 msgstr "Tekst"
 
-#: cms_plugins/form_plugins.py:80
+#: cms_plugins/form_plugins.py:83
 msgid "Email"
 msgstr "Email"
 
-#: cms_plugins/form_plugins.py:87
+#: cms_plugins/form_plugins.py:90
 msgid "URL"
 msgstr "URL"
 
-#: cms_plugins/form_plugins.py:94
+#: cms_plugins/form_plugins.py:97
 msgid "Decimal"
 msgstr "Numër dhjetor"
 
-#: cms_plugins/form_plugins.py:102
+#: cms_plugins/form_plugins.py:105
 msgid "Integer"
 msgstr "Numër i plotë"
 
-#: cms_plugins/form_plugins.py:110
+#: cms_plugins/form_plugins.py:113
 msgid "Textarea"
 msgstr "Zonë teksti"
 
-#: cms_plugins/form_plugins.py:121
+#: cms_plugins/form_plugins.py:124
 msgid "Date"
 msgstr "Data"
 
-#: cms_plugins/form_plugins.py:128
+#: cms_plugins/form_plugins.py:131
 msgid "Date and time"
 msgstr "Data dhe ora"
 
-#: cms_plugins/form_plugins.py:135
+#: cms_plugins/form_plugins.py:138
 msgid "Time"
 msgstr "Ora"
 
-#: cms_plugins/form_plugins.py:142 models.py:407
+#: cms_plugins/form_plugins.py:145 models.py:412
 msgid "Select"
 msgstr "Përzgjedhje"
 
-#: cms_plugins/form_plugins.py:162 fields.py:54
+#: cms_plugins/form_plugins.py:165 fields.py:54
 msgid "Choices"
 msgstr "Opsionet"
 
-#: cms_plugins/form_plugins.py:166
+#: cms_plugins/form_plugins.py:169
 msgid ""
 "Use this field to quick edit choices. Choices can be added (<kbd>+</kbd>), "
 "deleted (<kbd>&times;</kbd>) and updated. On the left side enter the value "
@@ -188,23 +188,23 @@ msgstr ""
 "djathtë vendosni tekstin që do t'i shfaqet përdoruesit. Renditja e opsioneve "
 "mund të ndryshohet në pemën e strukturës <b>pasi të ruhen</b> ndryshimet."
 
-#: cms_plugins/form_plugins.py:212 models.py:455
+#: cms_plugins/form_plugins.py:215 models.py:460
 msgid "Choice"
 msgstr "Opsion"
 
-#: cms_plugins/form_plugins.py:223 models.py:486
+#: cms_plugins/form_plugins.py:226 models.py:491
 msgid "File upload"
 msgstr "Ngarkim skedari"
 
-#: cms_plugins/form_plugins.py:231 models.py:504
+#: cms_plugins/form_plugins.py:234 models.py:509
 msgid "Multiple file upload"
 msgstr "Ngarkim i shumë skedarëve"
 
-#: cms_plugins/form_plugins.py:242
+#: cms_plugins/form_plugins.py:245
 msgid "Boolean"
 msgstr "Po/Jo"
 
-#: cms_plugins/form_plugins.py:263 models.py:527
+#: cms_plugins/form_plugins.py:266 models.py:532
 msgid "Submit button"
 msgstr "Butoni i dërgimit"
 
@@ -244,7 +244,7 @@ msgstr "Hyrjet e formularit"
 msgid "User"
 msgstr "Përdorues"
 
-#: entry_model.py:177
+#: entry_model.py:217
 msgid "User-entered data"
 msgstr "Të dhëna të futura nga përdoruesi"
 
@@ -267,6 +267,11 @@ msgstr "Lloji i etiketës"
 #: fields.py:93
 msgid "Select the HTML tag to be used."
 msgstr "Zgjidhni etiketën HTML që do të përdoret."
+
+#: file_validation.py:68 file_validation.py:117
+#, python-format
+msgid "File \"%(name)s\": Upload denied by site security policy"
+msgstr "Skedari \"%(name)s\": Ngarkimi u refuzua nga politika e sigurisë së sajtit"
 
 #: file_validation_validators.py:36
 #, python-format
@@ -315,35 +320,35 @@ msgstr ""
 "Skedari \"%(name)s\" ka një lloj të palejuar (%(mime)s). Llojet e lejuara: "
 "%(allowed)s."
 
-#: forms.py:39
+#: forms.py:41
 msgid "Please login before submitting this form."
 msgstr "Ju lutemi identifikohuni para se të dërgoni këtë formular."
 
-#: forms.py:52
+#: forms.py:68
 msgid "Action not available any more"
 msgstr "Veprimi nuk është më i disponueshëm"
 
-#: forms.py:57
+#: forms.py:73
 msgid "Rate limit reached"
 msgstr "U arrit kufiri"
 
-#: forms.py:61
+#: forms.py:77
 msgid "No action registered"
 msgstr "Asnjë veprim i regjistruar"
 
-#: forms.py:106
+#: forms.py:122
 msgid "Form identifier"
 msgstr "Identifikuesi i formularit"
 
-#: forms.py:112
+#: forms.py:128
 msgid "Slug that allows to uniquely identify forms."
 msgstr "Slug që lejon identifikimin unik të formularëve."
 
-#: forms.py:115 models.py:42
+#: forms.py:131 models.py:43
 msgid "Login required to submit form"
 msgstr "Kërkohet identifikimi për të dërguar formularin"
 
-#: forms.py:119 models.py:46
+#: forms.py:135 models.py:47
 msgid ""
 "To avoid issues with user experience use this type of form only on pages, "
 "which require login."
@@ -351,51 +356,51 @@ msgstr ""
 "Për të shmangur probleme me përvojën e përdoruesit, përdoreni këtë lloj "
 "formulari vetëm në faqe që kërkojnë identifikim."
 
-#: forms.py:125 models.py:51
+#: forms.py:141 models.py:52
 msgid "User can reopen form"
 msgstr "Përdoruesi mund ta rihapë formularin"
 
-#: forms.py:128 models.py:53
+#: forms.py:144 models.py:54
 msgid "Requires \"Login required\" to be checked to work."
 msgstr "Funksionon vetëm nëse është zgjedhur \"Kërkohet identifikimi\"."
 
-#: forms.py:132 models.py:60
+#: forms.py:148 models.py:61
 msgid "Margin between fields"
 msgstr "Hapësira midis fushave"
 
-#: forms.py:139 models.py:56
+#: forms.py:155 models.py:57
 msgid "Floating labels"
 msgstr "Etiketa lundruese"
 
-#: forms.py:145 models.py:66
+#: forms.py:161 models.py:67
 msgid "Actions to be taken after form submission"
 msgstr "Veprimet që kryhen pas dërgimit të formularit"
 
-#: forms.py:153
+#: forms.py:169
 msgid "Captcha widget"
 msgstr "Elementi captcha"
 
-#: forms.py:159 models.py:89
+#: forms.py:176 models.py:91
 #, python-brace-format
 msgid ""
 "Read more in the <a href=\"{link}\" target=\"_blank\">documentation</a>."
 msgstr ""
 "Lexoni më shumë në <a href=\"{link}\" target=\"_blank\">dokumentacion</a>."
 
-#: forms.py:164 models.py:94
+#: forms.py:183 models.py:98
 msgid "Minimum score requirement"
 msgstr "Pikët minimale të kërkuara"
 
-#: forms.py:170 models.py:100
+#: forms.py:189 models.py:104
 msgid "Only for reCaptcha v3: Minimum score required to accept challenge."
 msgstr ""
 "Vetëm për reCaptcha v3: Pikët minimale të kërkuara për të pranuar sfidën."
 
-#: forms.py:174 models.py:104
+#: forms.py:193 models.py:108
 msgid "Recaptcha configuration parameters"
 msgstr "Parametrat e konfigurimit të reCaptcha"
 
-#: forms.py:177 models.py:107
+#: forms.py:197 models.py:112
 #, python-brace-format
 msgid ""
 "The reCAPTCHA widget supports several <a href=\"{attr_link}\" "
@@ -411,19 +416,19 @@ msgstr ""
 "disa <a href=\"{api_link}\" target=\"_blank\">parametra</a>. Shtojini këta "
 "parametra të API-së si atribute, p.sh. <code>hl</code> për të caktuar gjuhën."
 
-#: forms.py:213
+#: forms.py:233
 msgid "Please provide a form name to be able to evaluate form submissions."
 msgstr ""
 "Ju lutemi jepni një emër formulari për të qenë në gjendje të vlerësoni "
 "dërgesat e formularit."
 
-#: forms.py:228
+#: forms.py:248
 msgid "Please select \"Save form submission\" to allow users to reopen forms."
 msgstr ""
 "Ju lutemi zgjidhni \"Ruaj dërgesën e formularit\" që përdoruesit të mund t'i "
 "rihapin formularët."
 
-#: forms.py:231
+#: forms.py:251
 msgid ""
 "Please select the action \"Save form submission\" to allow users to reopen "
 "forms."
@@ -431,7 +436,7 @@ msgstr ""
 "Ju lutemi zgjidhni veprimin \"Ruaj dërgesën e formularit\" që përdoruesit të "
 "mund t'i rihapin formularët."
 
-#: forms.py:239
+#: forms.py:259
 msgid ""
 "No form action to save form contents available. Users will not be able to "
 "reopen a form."
@@ -439,139 +444,139 @@ msgstr ""
 "Nuk ka asnjë veprim të disponueshëm për ruajtjen e përmbajtjes së "
 "formularit. Përdoruesit nuk do të mund ta rihapin një formular."
 
-#: forms.py:248
+#: forms.py:268
 msgid ""
 "At least one action needs to be selected for the form to have an effect."
 msgstr "Duhet zgjedhur të paktën një veprim që formulari të ketë efekt."
 
-#: forms.py:257
+#: forms.py:277
 #, python-format
 msgid "Users can only reopen forms if they are logged in. %(remedy)s"
 msgstr ""
 "Përdoruesit mund t'i rihapin formularët vetëm nëse janë të identifikuar. "
 "%(remedy)s"
 
-#: forms.py:261
+#: forms.py:281
 msgid "Either enable this."
 msgstr "Ose aktivizoni këtë."
 
-#: forms.py:262
+#: forms.py:282
 msgid "Or disable this."
 msgstr "Ose çaktivizoni këtë."
 
-#: forms.py:282
+#: forms.py:302
 msgid "This name is reserved. Please chose a different one."
 msgstr "Ky emër është i rezervuar. Ju lutemi zgjidhni një tjetër."
 
-#: forms.py:304
+#: forms.py:324
 msgid "Field name"
 msgstr "Emri i fushës"
 
-#: forms.py:306
+#: forms.py:326
 msgid ""
 "Internal field name consisting of letters, numbers, underscores or hyphens"
 msgstr ""
 "Emri i brendshëm i fushës, i përbërë nga shkronja, numra, nënvija ose viza"
 
-#: forms.py:312
+#: forms.py:332
 msgid "Label"
 msgstr "Etiketa"
 
-#: forms.py:314
+#: forms.py:334
 msgid "Field label shown to the user describing the entity to be entered"
 msgstr ""
 "Etiketa e fushës që i shfaqet përdoruesit dhe përshkruan se çfarë duhet futur"
 
-#: forms.py:319
+#: forms.py:339
 msgid "Placeholder"
 msgstr "Teksti zëvendësues"
 
-#: forms.py:320
+#: forms.py:340
 msgid "Example input shown muted in an empty field"
 msgstr "Shembull i të dhënave që shfaqet i zbehur në një fushë bosh"
 
-#: forms.py:324
+#: forms.py:344
 msgid "Required"
 msgstr "E detyrueshme"
 
-#: forms.py:328
+#: forms.py:348
 msgid "If selected form will not accept submissions with with empty data"
 msgstr "Nëse zgjidhet, formulari nuk do të pranojë dërgesa me të dhëna bosh"
 
-#: forms.py:332
+#: forms.py:352
 msgid "Help text"
 msgstr "Teksti ndihmës"
 
-#: forms.py:335
+#: forms.py:355
 msgid "Help text shown below the field."
 msgstr "Teksti ndihmës shfaqet poshtë fushës."
 
-#: forms.py:351 forms.py:440
+#: forms.py:371 forms.py:460
 msgid "Minimum text length"
 msgstr "Gjatësia minimale e tekstit"
 
-#: forms.py:356 forms.py:445
+#: forms.py:376 forms.py:465
 msgid "Maximum text length"
 msgstr "Gjatësia maksimale e tekstit"
 
-#: forms.py:386 forms.py:412
+#: forms.py:406 forms.py:432
 msgid "Minimum value"
 msgstr "Vlera minimale"
 
-#: forms.py:391 forms.py:417
+#: forms.py:411 forms.py:437
 msgid "Maximum value"
 msgstr "Vlera maksimale"
 
-#: forms.py:394
+#: forms.py:414
 msgid "Decimal places"
 msgstr "Shifrat dhjetore"
 
-#: forms.py:433
+#: forms.py:453
 msgid "Rows"
 msgstr "Rreshta"
 
-#: forms.py:437
+#: forms.py:457
 msgid "Defines the vertical size of the text area in number of rows."
 msgstr "Përcakton madhësinë vertikale të zonës së tekstit në numër rreshtash."
 
-#: forms.py:458 forms.py:468 forms.py:478
+#: forms.py:478 forms.py:488 forms.py:498
 msgid "Not visible on most browsers."
 msgstr "Nuk shfaqet në shumicën e shfletuesve."
 
-#: forms.py:497
+#: forms.py:517
 msgid "Selection type"
 msgstr "Lloji i përzgjedhjes"
 
-#: forms.py:517
+#: forms.py:537
 msgid ""
 "For a required multiple choice fild select the <b>list</b> selection type."
 msgstr ""
 "Për një fushë të detyrueshme me zgjedhje të shumëfishtë zgjidhni llojin e "
 "përzgjedhjes <b>listë</b>."
 
-#: forms.py:521
+#: forms.py:541
 msgid "Checkbox multiple choice field <b>must not be required</b>."
 msgstr ""
 "Fusha me zgjedhje të shumëfishtë me kutiza <b>nuk duhet të jetë e "
 "detyrueshme</b>."
 
-#: forms.py:539 templates/djangocms_form_builder/mails/default/mail_html.html:8
+#: forms.py:559 templates/djangocms_form_builder/mails/default/mail_html.html:8
 msgid "Value"
 msgstr "Vlera"
 
-#: forms.py:541
+#: forms.py:561
 msgid "Stored in database if the choice is selected."
 msgstr "Ruhet në bazën e të dhënave nëse zgjidhet opsioni."
 
-#: forms.py:544
+#: forms.py:564
 msgid "Display text"
 msgstr "Teksti i shfaqur"
 
-#: forms.py:546
+#: forms.py:566
 msgid "Representation of choice displayed to the user."
 msgstr "Paraqitja e opsionit që i shfaqet përdoruesit."
 
-#: forms.py:551
+#: forms.py:571
 msgid ""
 "Uploaded files are stored via Django file storage. With default_storage, "
 "anyone who knows or guesses the URL can access them. Set "
@@ -583,11 +588,11 @@ msgstr ""
 "bashkëngjitje të ndjeshme vendosni DJANGOCMS_FORM_BUILDER_FILE_FIELD_STORAGE "
 "në një hapësirë ruajtëse private."
 
-#: forms.py:568 forms.py:608
+#: forms.py:588 forms.py:628
 msgid "Validation presets"
 msgstr "Rregullat e paracaktuara të vlefshmërisë"
 
-#: forms.py:572
+#: forms.py:592
 msgid ""
 "Choose a rule to control which file types or sizes users can upload. Leave "
 "empty to allow all files permitted by default."
@@ -596,11 +601,11 @@ msgstr ""
 "mund të ngarkojnë përdoruesit. Lëreni bosh për të lejuar të gjithë skedarët "
 "e lejuar si parazgjedhje."
 
-#: forms.py:598
+#: forms.py:618
 msgid "Max files"
 msgstr "Numri maksimal i skedarëve"
 
-#: forms.py:603
+#: forms.py:623
 msgid ""
 "Allowing to upload too many files may crash your website (denial of service "
 "attack)."
@@ -608,7 +613,7 @@ msgstr ""
 "Lejimi i ngarkimit të shumë skedarëve mund ta rrëzojë faqen tuaj të "
 "internetit (sulm i tipit mohim shërbimi)."
 
-#: forms.py:613
+#: forms.py:633
 msgid ""
 "Choose a rule to control which file types or sizes users can upload. Leave "
 "empty to allow all files permitted by default (applied to each uploaded file "
@@ -618,19 +623,19 @@ msgstr ""
 "mund të ngarkojnë përdoruesit. Lëreni bosh për të lejuar të gjithë skedarët "
 "e lejuar si parazgjedhje (zbatohet me radhë për çdo skedar të ngarkuar)."
 
-#: forms.py:639
+#: forms.py:659
 msgid "Layout"
 msgstr "Paraqitja"
 
-#: forms.py:643
+#: forms.py:663
 msgid "Checkbox"
 msgstr "Kutizë zgjedhjeje"
 
-#: forms.py:643
+#: forms.py:663
 msgid "Switch"
 msgstr "Çelës"
 
-#: forms.py:651
+#: forms.py:671
 msgid ""
 "If checked, the form can only be submitted if the checkbox is checked or the "
 "switch set to on."
@@ -638,16 +643,16 @@ msgstr ""
 "Nëse zgjidhet, formulari mund të dërgohet vetëm nëse kutiza është e zgjedhur "
 "ose çelësi është i aktivizuar."
 
-#: forms.py:667
+#: forms.py:687
 msgid "Button label"
 msgstr "Etiketa e butonit"
 
-#: forms.py:668 templates/djangocms_form_builder/bootstrap5/form.html:11
+#: forms.py:688 settings.py:105
 #: templates/djangocms_form_builder/bootstrap5/widgets/submit.html:1
 msgid "Submit"
 msgstr "Dërgo"
 
-#: forms.py:673
+#: forms.py:693
 msgid "Button context"
 msgstr "Konteksti i butonit"
 
@@ -659,59 +664,59 @@ msgstr "Primar"
 msgid "Secondary"
 msgstr "Sekondar"
 
-#: models.py:33
+#: models.py:34
 msgid "Form name"
 msgstr "Emri i formularit"
 
-#: models.py:83
+#: models.py:84
 msgid "captcha widget"
 msgstr "elementi captcha"
 
-#: models.py:133
+#: models.py:138
 msgid "Form field item"
 msgstr "Fushë formulari"
 
-#: models.py:209
+#: models.py:214
 msgid "Character field"
 msgstr "Fushë karakteresh"
 
-#: models.py:227
+#: models.py:232
 msgid "Email field"
 msgstr "Fushë email-i"
 
-#: models.py:243
+#: models.py:248
 msgid "URL field"
 msgstr "Fushë URL-je"
 
-#: models.py:259
+#: models.py:264
 msgid "Decimal field"
 msgstr "Fushë numri dhjetor"
 
-#: models.py:304
+#: models.py:309
 msgid "Integer field"
 msgstr "Fushë numri të plotë"
 
-#: models.py:320
+#: models.py:325
 msgid "Text field"
 msgstr "Fushë teksti"
 
-#: models.py:342
+#: models.py:347
 msgid "Date field"
 msgstr "Fushë date"
 
-#: models.py:361
+#: models.py:366
 msgid "Date and time field"
 msgstr "Fushë date dhe ore"
 
-#: models.py:388
+#: models.py:393
 msgid "Time field"
 msgstr "Fushë ore"
 
-#: models.py:410
+#: models.py:415
 msgid "No selection"
 msgstr "Asnjë përzgjedhje"
 
-#: models.py:470
+#: models.py:475
 msgid "Boolean field"
 msgstr "Fushë Po/Jo"
 
@@ -779,15 +784,15 @@ msgstr "agjenti i përdoruesit"
 msgid "referer"
 msgstr "referuesi"
 
-#: upload_form_fields.py:47
+#: upload_form_fields.py:49
 msgid "This field could not be validated. Contact the site administrator."
 msgstr "Kjo fushë nuk mund të verifikohej. Kontaktoni administratorin e faqes."
 
-#: upload_form_fields.py:102
+#: upload_form_fields.py:106
 msgid "This field is required."
 msgstr "Kjo fushë është e detyrueshme."
 
-#: upload_form_fields.py:104
+#: upload_form_fields.py:108
 #, python-format
 msgid ""
 "Too many files in \"%(field)s\": at most %(max)s allowed, but %(count)s were "

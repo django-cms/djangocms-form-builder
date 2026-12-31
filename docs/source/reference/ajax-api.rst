@@ -30,6 +30,20 @@ For plugin requests, the plugin class must implement ``ajax_post()`` or
 ``ajax_get()`` - otherwise the endpoint answers ``404``. A ``ValidationError``
 raised while handling the request becomes ``{"result": "error", "msg": ...}``.
 
+Plugin requests are subject to the rules of the page the plugin lives on. The
+endpoint answers ``404`` if the page content is not published, if the page has
+view restrictions the requesting user does not satisfy, or if the page requires
+a login and the user is anonymous.
+
+.. warning::
+
+   Page restrictions do not always apply to the endpoint a form posts to. They
+   are enforced only for forms placed directly in a page's placeholders. A form
+   in an alias, or in content rendered by an apphook, accepts submissions from
+   anyone who knows its plugin id - whatever restricts the pages it is shown
+   on. Use the form's **Login required to submit form** option if such a form
+   must not be public. See :doc:`../explanation/security`.
+
 ``GET``: the CSRF token
 =======================
 

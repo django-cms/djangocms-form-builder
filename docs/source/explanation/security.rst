@@ -64,9 +64,59 @@ For forms that collect anything sensitive, point
 is used for writing, for the stored URL and for deletion, so a private backend
 stays private throughout the file's life.
 
+A file sent by a visitor is also *content a browser may execute*. An HTML or SVG
+file served from the site's own domain runs its scripts with the session of
+whoever opens it - for a form entry, that is typically an administrator. The
+package therefore does two things regardless of configuration:
+
+* every upload has to pass an upload validator before any preset runs. If
+  `django-filer <https://github.com/django-cms/django-filer>`_ is installed,
+  that is filer's own upload validation, so form uploads follow the same policy
+  as the media library: HTML and XML documents are refused, SVG is sanitized,
+  and files of unknown type are refused. Without filer, a built-in validator
+  applies the same defaults, except that SVG is refused. The file type is
+  always derived from the file name, never from what the client claims;
+* the admin never links to a stored file directly. It serves uploads through
+  its own view as a download (``Content-Disposition: attachment``, no content
+  sniffing), so a file is saved to disk rather than opened in the site's origin.
+
+Neither is a guarantee. A deny list cannot know every type a browser or a web
+server might treat as active, and the storage URL of a file still exists - it is
+stored with the entry and included in notification mails. The robust setup is
+the one recommended for any user-uploaded content: serve uploads from a separate
+domain, or from a private storage that sends files as downloads, and restrict
+fields to the types you actually expect with a validation preset.
+
 Beyond that, uploads are validated server-side by the presets a project defines
-(:doc:`../how-to/handle-file-uploads`), the number of files per field is capped
-by the editor, and Django's own upload limits apply to every request.
+(:doc:`../how-to/handle-file-uploads`) - a field without a preset accepts any
+file type that is not blocked -, the number of files per field is capped by the
+editor, and Django's own upload limits apply to every request.
+
+Forms on restricted pages
+=========================
+
+Submissions are posted to an endpoint of their own, not to the page. The
+endpoint applies the page's rules: a form on an unpublished page, on a page with
+view restrictions the visitor does not satisfy, or on a page that requires a
+login the visitor does not have, answers with a 404.
+
+.. warning::
+
+   Page restrictions do not always apply to the endpoint a form posts to. They
+   are enforced only for forms placed directly in a page's placeholders. A form
+   in an alias, or in content rendered by an apphook, accepts submissions from
+   anyone who knows its plugin id - whatever restricts the pages it is shown
+   on. Use the form's **Login required to submit form** option if such a form
+   must not be public.
+
+The reason is that the endpoint only knows the form, not the page it was
+submitted from. A form in an alias, or in the
+placeholder of another model rendered by an apphook, can appear on any number of
+pages, and nothing in the database says which - so there is no page to check a
+submission against, and such a form accepts submissions from anyone who knows
+its plugin id. A CSRF token does not change that: any visitor can obtain one.
+The form's own **Login required** option, in contrast, is enforced on submission
+wherever the form is shown.
 
 Stored submissions
 ==================

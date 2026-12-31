@@ -6,6 +6,15 @@ checked by *presets*: named rules your project defines in its settings and
 editors select per field. For a task-oriented introduction see
 :doc:`../how-to/handle-file-uploads`.
 
+Independent of presets, every upload first has to pass the upload validator:
+django-filer's ``validate_upload`` if filer is installed, else the built-in
+``deny_active_content``, or whatever
+``DJANGOCMS_FORM_BUILDER_FILE_UPLOAD_VALIDATOR`` names (:doc:`settings`). It
+runs before any preset, receives a MIME type guessed from the file name, and may
+rewrite the file (filer sanitizes SVG). An exception other than
+``ValidationError`` rejects the file and is logged to
+``djangocms_form_builder.file_validation``.
+
 The preset registry
 ===================
 

@@ -24,6 +24,9 @@ Editing dialog:
 
 **Login required to submit form** (``form_login_required``)
    Submissions by anonymous visitors are rejected with a validation error.
+   This is checked on submission wherever the form is shown. Do not rely on
+   page restrictions instead: they do not always apply to the endpoint a form
+   posts to, see :doc:`../explanation/security`.
 
 **User can reopen form** (``form_unique``)
    A logged-in user's submission is loaded back into the form and updated

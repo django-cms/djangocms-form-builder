@@ -1,10 +1,13 @@
 import decimal
+from unittest import mock
 
 from django.contrib.admin.sites import site
 from django.contrib.auth import get_user_model
+from django.core.files.base import ContentFile
 from django.test import RequestFactory, TestCase
 from django.urls import reverse
 
+from djangocms_form_builder.admin import FormEntryAdmin
 from djangocms_form_builder.models import FormEntry
 
 
@@ -170,8 +173,10 @@ class FormEntryAdminTests(TestCase):
         self.assertContains(resp, 'name="title"')
         self.assertNotContains(resp, 'name="doc"')
         self.assertNotContains(resp, 'name="les_fichiers"')
+        # Entries without a storage name are shown, but never linked
         self.assertContains(resp, "/media/form_uploads/a.pdf")
         self.assertContains(resp, "/media/form_uploads/x.png")
+        self.assertNotContains(resp, 'href="/media/form_uploads/')
 
     def test_change_post_preserves_file_entry_data(self):
         entry = FormEntry.objects.create(
@@ -203,3 +208,96 @@ class FormEntryAdminTests(TestCase):
                 "filename": "a.pdf",
             },
         )
+
+
+class FormEntryAdminDownloadTests(TestCase):
+    """Uploads are visitor content: the admin serves them as downloads only."""
+
+    def setUp(self):
+        import tempfile
+
+        from django.core.files.storage import FileSystemStorage
+
+        User = get_user_model()
+        self.admin_user = User.objects.create_superuser(
+            username="admin", email="admin@example.com", password="pass"
+        )
+        self.staff_user = User.objects.create_user(
+            username="staff", email="staff@example.com", password="pass", is_staff=True
+        )
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.storage = FileSystemStorage(location=tmp.name, base_url="/media/")
+        patcher = mock.patch(
+            "djangocms_form_builder.admin.FILE_FIELD_STORAGE", self.storage
+        )
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+        name = self.storage.save(
+            "form_uploads/abc_evil.html", ContentFile(b"<script>alert(1)</script>")
+        )
+        self.entry = FormEntry.objects.create(
+            form_name="upload",
+            entry_data={
+                "doc": {
+                    "_form_builder_file": True,
+                    "name": name,
+                    "url": self.storage.url(name),
+                    "filename": "evil.html",
+                },
+            },
+        )
+        self.key = FormEntryAdmin.entry_file_attr_name("doc").removeprefix(
+            "entry_file_"
+        )
+        self.download_url = reverse(
+            "admin:djangocms_form_builder_formentry_download",
+            args=[self.entry.pk, self.key, 0],
+        )
+
+    def test_change_view_links_to_download_view_not_storage(self):
+        self.client.force_login(self.admin_user)
+        resp = self.client.get(
+            reverse(
+                "admin:djangocms_form_builder_formentry_change", args=[self.entry.pk]
+            )
+        )
+        self.assertContains(resp, f'href="{self.download_url}"')
+        self.assertNotContains(resp, 'href="/media/')
+
+    def test_download_is_an_attachment_and_never_html(self):
+        self.client.force_login(self.admin_user)
+        resp = self.client.get(self.download_url)
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(b"".join(resp.streaming_content), b"<script>alert(1)</script>")
+        self.assertEqual(resp["Content-Type"], "application/octet-stream")
+        self.assertIn("attachment", resp["Content-Disposition"])
+        self.assertIn("evil.html", resp["Content-Disposition"])
+        self.assertEqual(resp["X-Content-Type-Options"], "nosniff")
+        self.assertIn("sandbox", resp["Content-Security-Policy"])
+
+    def test_download_requires_login(self):
+        resp = self.client.get(self.download_url)
+        self.assertEqual(resp.status_code, 302)
+
+    def test_download_requires_permission(self):
+        self.client.force_login(self.staff_user)
+        resp = self.client.get(self.download_url)
+        self.assertEqual(resp.status_code, 403)
+
+    def test_download_unknown_file_is_404(self):
+        self.client.force_login(self.admin_user)
+        for args in (
+            [self.entry.pk, self.key, 5],
+            [self.entry.pk, "bm9wZQ", 0],
+            [self.entry.pk, "%%%", 0],
+            [self.entry.pk + 100, self.key, 0],
+        ):
+            url = reverse("admin:djangocms_form_builder_formentry_download", args=args)
+            self.assertEqual(self.client.get(url).status_code, 404, args)
+
+    def test_download_missing_in_storage_is_404(self):
+        self.storage.delete(self.entry.entry_data["doc"]["name"])
+        self.client.force_login(self.admin_user)
+        self.assertEqual(self.client.get(self.download_url).status_code, 404)

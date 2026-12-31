@@ -1,10 +1,14 @@
 import base64
 
 from django.contrib import admin
+from django.core.exceptions import PermissionDenied
+from django.http import FileResponse, Http404
+from django.urls import path, reverse
 from django.utils.html import format_html, format_html_join
 from django.utils.translation import gettext_lazy as _
 
 from .models import FormEntry
+from .settings import FILE_FIELD_STORAGE
 
 
 @admin.register(FormEntry)
@@ -64,21 +68,73 @@ class FormEntryAdmin(admin.ModelAdmin):
         items = FormEntry.get_file_entry_items(obj.entry_data.get(key))
         if not items:
             return "—"
-        if len(items) == 1:
-            value = items[0]
-            return format_html(
-                '<a href="{}" target="_blank" rel="noopener noreferrer">{}</a>',
-                value["url"],
-                value["filename"],
-            )
+        # Never link to the storage URL: the file was sent by a visitor, and
+        # opening it inline on the site's origin would run it with the admin's
+        # session. The download view serves it as an attachment instead.
+        attr = FormEntryAdmin.entry_file_attr_name(key).removeprefix("entry_file_")
+        rendered = []
+        for index, meta in enumerate(items):
+            label = meta.get("filename") or meta.get("name") or "?"
+            if meta.get("name"):
+                rendered.append(
+                    format_html(
+                        '<a href="{}" download>{}</a>',
+                        reverse(
+                            "admin:djangocms_form_builder_formentry_download",
+                            args=[obj.pk, attr, index],
+                        ),
+                        label,
+                    )
+                )
+            else:
+                # Entry without a storage name: cannot be served by the
+                # download view. Show where it is, but do not link to it.
+                rendered.append(format_html("{} ({})", label, meta.get("url", "?")))
+        if len(rendered) == 1:
+            return rendered[0]
         return format_html(
             "<ul>{}</ul>",
-            format_html_join(
-                "",
-                '<li><a href="{}" target="_blank" rel="noopener noreferrer">{}</a></li>',
-                ((d["url"], d["filename"]) for d in items),
-            ),
+            format_html_join("", "<li>{}</li>", ((item,) for item in rendered)),
         )
+
+    def get_urls(self):
+        return [
+            path(
+                "<path:object_id>/file/<str:key>/<int:index>/",
+                self.admin_site.admin_view(self.download_view),
+                name="djangocms_form_builder_formentry_download",
+            ),
+            *super().get_urls(),
+        ]
+
+    def download_view(self, request, object_id, key, index):
+        """Serve an uploaded file as a download - never inline."""
+        obj = self.get_object(request, object_id)
+        if obj is None:
+            raise Http404
+        if not self.has_view_or_change_permission(request, obj):
+            raise PermissionDenied
+        try:
+            items = FormEntry.get_file_entry_items(
+                obj.entry_data.get(self.entry_file_key_from_attr(key))
+            )
+            meta = items[index]
+            name = meta["name"]
+        except (ValueError, UnicodeDecodeError, IndexError, KeyError):
+            raise Http404 from None
+        try:
+            file = FILE_FIELD_STORAGE.open(name, "rb")
+        except (OSError, ValueError):
+            raise Http404 from None
+        response = FileResponse(
+            file,
+            as_attachment=True,
+            filename=meta.get("filename") or name.rsplit("/", 1)[-1],
+            content_type="application/octet-stream",
+        )
+        response["X-Content-Type-Options"] = "nosniff"
+        response["Content-Security-Policy"] = "sandbox; default-src 'none'"
+        return response
 
     def __getattr__(self, name):
         if name.startswith("entry_file_"):

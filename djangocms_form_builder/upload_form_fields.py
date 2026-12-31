@@ -10,11 +10,13 @@ import logging
 
 from django import forms
 from django.core.exceptions import ImproperlyConfigured, ValidationError
+from django.core.files.uploadedfile import UploadedFile
 from django.utils.translation import gettext_lazy as _
 
 from .file_validation import (
     allowed_extensions_for_accept_attribute,
     validate_form_builder_file,
+    validate_upload,
 )
 
 logger = logging.getLogger(__name__)
@@ -82,6 +84,8 @@ class ValidatedFileField(forms.FileField):
 
     def clean(self, data, initial=None):
         uploaded_file = super().clean(data, initial)
+        if isinstance(uploaded_file, UploadedFile):
+            validate_upload(uploaded_file, user=getattr(self._request, "user", None))
         if uploaded_file and self._preset_keys:
             run_upload_preset_validation(
                 uploaded_file,
@@ -150,6 +154,7 @@ class MultipleUploadedFilesField(forms.Field):
         for uploaded_file in files:
             try:
                 cleaned = file_field.clean(uploaded_file)
+                validate_upload(cleaned, user=user)
                 if self._preset_keys:
                     run_upload_preset_validation(
                         cleaned,
