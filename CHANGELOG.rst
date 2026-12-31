@@ -24,6 +24,9 @@ Changelog
   Forms outside of page placeholders (aliases, apphook content) cannot be
   checked this way; use the form's "login required" option for those
 
+Thanks to Vishal Belbase (@Vishalmbelbase) for responsibly reporting the
+upload and page restriction issues fixed in this release.
+
 0.8.0 (2026-11-07)
 ==================
 
