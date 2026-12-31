@@ -1,5 +1,7 @@
 """Tests for ValidatedFileField and MultipleUploadedFilesField."""
 
+from unittest import mock
+
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import RequestFactory, TestCase, override_settings
@@ -270,3 +272,114 @@ class FormLevelUploadValidationTests(TestCase):
         )
         self.assertFalse(form.is_valid())
         self.assertIn("attachments", form.errors)
+
+
+def filer_style_allow(file_name, file, owner, mime_type):
+    filer_style_allow.calls.append((file_name, mime_type))
+
+
+def filer_style_crash(file_name, file, owner, mime_type):
+    raise RuntimeError("boom")
+
+
+BUILTIN = "djangocms_form_builder.file_validation.deny_active_content"
+ACTIVE = ("evil.html", "evil.HTM", "evil.xhtml", "evil.xml", "evil.xsl")
+UNKNOWN = ("evil.html.zz9", "evil.svg.", "noextension")
+HARMLESS = ("report.pdf", "photo.jpeg", "notes.txt", "data.csv")
+
+
+class UploadValidatorTests(TestCase):
+    """Every upload passes filer's validation (or the built-in one) - with or without presets."""
+
+    def _file(
+        self, name, content=b"<script>alert(1)</script>", content_type="image/png"
+    ):
+        # The claimed content type is a lie on purpose: it must be ignored.
+        return SimpleUploadedFile(name, content, content_type=content_type)
+
+    def _single(self, preset_keys=()):
+        return ValidatedFileField(
+            preset_keys=list(preset_keys), field_name="f", required=False
+        )
+
+    def _assert_policy(self):
+        for name in ACTIVE + UNKNOWN:
+            with self.subTest(name=name):
+                with self.assertRaises(ValidationError):
+                    self._single().clean(self._file(name))
+        for name in HARMLESS:
+            with self.subTest(name=name):
+                self.assertEqual(self._single().clean(self._file(name)).name, name)
+
+    def test_filer_validation_is_used_when_filer_is_installed(self):
+        from filer.validation import validate_upload
+
+        from djangocms_form_builder.file_validation import get_upload_validator
+
+        self.assertIs(get_upload_validator(), validate_upload)
+        self._assert_policy()
+
+    def test_filer_sanitizes_svg(self):
+        svg = (
+            b'<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script>'
+            b'<circle r="1" onload="alert(2)"/></svg>'
+        )
+        cleaned = self._single().clean(self._file("drawing.svg", svg))
+        content = cleaned.read()
+        self.assertIn(b"<circle", content)
+        self.assertNotIn(b"script", content)
+        self.assertNotIn(b"onload", content)
+        self.assertEqual(cleaned.size, len(content))
+
+    def test_builtin_validation_without_filer(self):
+        from djangocms_form_builder import file_validation
+
+        with mock.patch.object(
+            file_validation.apps, "is_installed", side_effect=lambda app: app != "filer"
+        ):
+            self.assertIs(
+                file_validation.get_upload_validator(),
+                file_validation.deny_active_content,
+            )
+            self._assert_policy()
+            with self.assertRaises(ValidationError):
+                self._single().clean(self._file("drawing.svg"))
+
+    def test_multiple_field_validates_each_file(self):
+        field = MultipleUploadedFilesField(
+            preset_keys=[], max_files=3, field_name="f", required=False
+        )
+        with self.assertRaises(ValidationError):
+            field.clean([self._file("ok.pdf"), self._file("evil.html")])
+        self.assertEqual(len(field.clean([self._file("ok.pdf")])), 1)
+
+    @override_settings(
+        DJANGOCMS_FORM_BUILDER_FILE_VALIDATION_PRESETS={
+            "ok": {"label": "OK", "validate": f"{__name__}.preset_accept"},
+        }
+    )
+    def test_preset_does_not_lift_the_validation(self):
+        with self.assertRaises(ValidationError):
+            self._single(["ok"]).clean(self._file("evil.html"))
+
+    @override_settings(
+        DJANGOCMS_FORM_BUILDER_FILE_UPLOAD_VALIDATOR=f"{__name__}.filer_style_allow"
+    )
+    def test_setting_replaces_the_validator(self):
+        filer_style_allow.calls = []
+        self.assertEqual(self._single().clean(self._file("a.html")).name, "a.html")
+        # MIME type is guessed from the name, not taken from the client
+        self.assertEqual(filer_style_allow.calls, [("a.html", "text/html")])
+
+    @override_settings(
+        DJANGOCMS_FORM_BUILDER_FILE_UPLOAD_VALIDATOR=f"{__name__}.filer_style_crash"
+    )
+    def test_crashing_validator_rejects_the_file(self):
+        with self.assertLogs("djangocms_form_builder.file_validation", "ERROR"):
+            with self.assertRaises(ValidationError):
+                self._single().clean(self._file("a.pdf"))
+
+    @override_settings(DJANGOCMS_FORM_BUILDER_FILE_UPLOAD_VALIDATOR=BUILTIN)
+    def test_builtin_validator_can_be_selected_explicitly(self):
+        with self.assertRaises(ValidationError):
+            self._single().clean(self._file("drawing.svg"))

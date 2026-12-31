@@ -1148,3 +1148,132 @@ class AjaxFormMixinTestCase(TestFixture, CMSTestCase):
         self.assertIn(
             f"captcha_field{plugin_instance.instance.pk}", data["field_errors"]
         )
+
+
+@skipIf(cms_version < "4", "Form rendering tests require django CMS 4 or higher")
+@override_settings(CMS_PERMISSION=True)
+class AjaxViewPagePermissionTestCase(TestFixture, CMSTestCase):
+    """A form can only be reached by visitors who may view its page."""
+
+    def setUp(self):
+        super().setUp()
+        from djangocms_form_builder import actions
+
+        save_action = [
+            key
+            for key, value in actions.get_registered_actions()
+            if value == "Save form submission"
+        ][0]
+        form_plugin = add_plugin(
+            placeholder=self.placeholder,
+            plugin_type=cms_plugins.FormPlugin.__name__,
+            language=self.language,
+            form_selection="",
+            form_name="restricted",
+        )
+        form_plugin.form_actions = f'["{save_action}"]'
+        form_plugin.save()
+        add_plugin(
+            placeholder=self.placeholder,
+            plugin_type=cms_plugins.CharFieldPlugin.__name__,
+            target=form_plugin,
+            language=self.language,
+            config={"field_name": "t", "field_label": "T", "field_required": False},
+        ).initialize_from_form()
+        self.publish(self.page, self.language)
+        self.url = reverse(
+            "form_builder:ajaxview", kwargs={"instance_id": form_plugin.pk}
+        )
+
+    def _post(self):
+        return self.client.post(
+            self.url, data={"t": "x"}, headers={"accept": "application/json"}
+        )
+
+    def _get(self):
+        return self.client.get(self.url, headers={"accept": "application/json"})
+
+    def _restrict_to_group(self):
+        from cms.models import ACCESS_PAGE_AND_DESCENDANTS, PagePermission
+        from django.contrib.auth.models import Group
+
+        group = Group.objects.create(name="members")
+        PagePermission.objects.create(
+            page=self.page,
+            group=group,
+            can_view=True,
+            grant_on=ACCESS_PAGE_AND_DESCENDANTS,
+        )
+        return group
+
+    def test_public_page_accepts_anonymous_submission(self):
+        self.assertEqual(self._get().status_code, 200)
+        response = self._post()
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["result"], "success")
+        self.assertEqual(FormEntry.objects.count(), 1)
+
+    def test_login_required_page_rejects_anonymous(self):
+        type(self.page).objects.filter(pk=self.page.pk).update(login_required=True)
+
+        self.assertEqual(self._get().status_code, 404)
+        self.assertEqual(self._post().status_code, 404)
+        self.assertEqual(FormEntry.objects.count(), 0)
+
+        user = self._create_user(
+            "member", is_staff=False, add_default_permissions=False
+        )
+        self.client.force_login(user)
+        self.assertEqual(self._post().json()["result"], "success")
+        self.assertEqual(FormEntry.objects.count(), 1)
+
+    def test_view_restricted_page_rejects_anonymous_and_non_members(self):
+        group = self._restrict_to_group()
+
+        self.assertEqual(self._get().status_code, 404)
+        self.assertEqual(self._post().status_code, 404)
+
+        user = self._create_user(
+            "member", is_staff=False, add_default_permissions=False
+        )
+        self.client.force_login(user)
+        self.assertEqual(self._post().status_code, 404)
+        self.assertEqual(FormEntry.objects.count(), 0)
+
+        user.groups.add(group)
+        self.assertEqual(self._post().json()["result"], "success")
+        self.assertEqual(FormEntry.objects.count(), 1)
+
+
+@skipIf(cms_version < "4", "Form rendering tests require django CMS 4 or higher")
+@override_settings(CMS_PERMISSION=True)
+class AjaxViewNonPagePlaceholderTestCase(TestFixture, CMSTestCase):
+    """Forms outside of page placeholders (alias, apphook content) stay reachable."""
+
+    def test_form_in_placeholder_without_page_can_be_submitted(self):
+        from cms.models import Placeholder
+
+        placeholder = Placeholder.objects.create(slot="free")
+        self.addCleanup(placeholder.delete)
+        form_plugin = add_plugin(
+            placeholder=placeholder,
+            plugin_type=cms_plugins.FormPlugin.__name__,
+            language=self.language,
+            form_selection="",
+            form_name="in-alias",
+        )
+        add_plugin(
+            placeholder=placeholder,
+            plugin_type=cms_plugins.CharFieldPlugin.__name__,
+            target=form_plugin,
+            language=self.language,
+            config={"field_name": "t", "field_label": "T", "field_required": False},
+        ).initialize_from_form()
+
+        response = self.client.post(
+            reverse("form_builder:ajaxview", kwargs={"instance_id": form_plugin.pk}),
+            data={"t": "x"},
+            headers={"accept": "application/json"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["result"], "success")

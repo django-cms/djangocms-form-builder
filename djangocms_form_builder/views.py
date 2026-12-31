@@ -90,7 +90,10 @@ class AjaxView(View):
             plugin = CMSPlugin.objects.select_related(*SELECT_RELATED).get(pk=pk)
         except CMSPlugin.DoesNotExist:
             raise Http404
-        if "placeholder__content_type" in SELECT_RELATED:
+        if (
+            "placeholder__content_type" in SELECT_RELATED
+            and plugin.placeholder.content_type_id
+        ):
             source_model = plugin.placeholder.content_type.model_class()
             if admin_user and hasattr(source_model, "admin_manager"):
                 get_object_or_404(
@@ -105,6 +108,25 @@ class AjaxView(View):
             else plugin
         )
         return plugin, instance
+
+    @staticmethod
+    def check_view_permission(request, instance):
+        """
+        A form is only as public as the page it lives on: raise ``Http404`` if
+        the visitor may not view that page (view restrictions, login required).
+
+        Only plugins in a page's own placeholders can be checked. A plugin in an
+        alias or in the placeholder of another model may be shown on any number
+        of pages, and nothing says which - such forms have to protect
+        themselves, e.g. with the form's own "login required" option.
+        """
+        page = getattr(getattr(instance, "placeholder", None), "page", None)
+        if page is None:
+            return
+        if page.login_required and not request.user.is_authenticated:
+            raise Http404
+        if not page.has_view_permission(request.user):
+            raise Http404
 
     def ajax_post(self, request, *args, **kwargs):
         r"""
@@ -137,6 +159,7 @@ class AjaxView(View):
             plugin, instance = self.plugin_instance(
                 kwargs["instance_id"], admin_user=request.user.is_staff
             )
+            self.check_view_permission(request, instance)
             if hasattr(plugin, "ajax_post"):
                 # Do not read request.body or replace request.POST: multipart
                 # requests already populate POST/FILES; re-parsing raises
@@ -192,6 +215,7 @@ class AjaxView(View):
             plugin, instance = self.plugin_instance(
                 kwargs["instance_id"], admin_user=request.user.is_staff
             )
+            self.check_view_permission(request, instance)
             if hasattr(plugin, "ajax_get"):
                 try:
                     params = (

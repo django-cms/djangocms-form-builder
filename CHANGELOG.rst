@@ -2,6 +2,31 @@
 Changelog
 =========
 
+0.8.1 (2026-12-31)
+==================
+
+* security: Every uploaded file has to pass an upload validator, with or
+  without validation presets: django-filer's upload validation if filer is
+  installed (no dependency is added), otherwise a built-in validator with the
+  same defaults. HTML and XML documents and files of unknown type are refused;
+  SVG is sanitized by filer and refused without it. Previously a visitor could
+  upload an HTML file which, opened by an administrator from the form entry,
+  ran with the administrator's session if uploads are served from the site's
+  own domain. Configurable through
+  ``DJANGOCMS_FORM_BUILDER_FILE_UPLOAD_VALIDATOR``
+* security: The form entry admin no longer links to the storage URL of uploaded
+  files. Files are served through an admin view as downloads
+  (``Content-Disposition: attachment``, ``nosniff``), which also covers files
+  stored before this release and works with private storage backends
+* security: The form submission endpoint respects the view restrictions and
+  the "login required" setting of the page a form is shown on. Previously,
+  forms on such pages could be submitted by anyone who knew the plugin id.
+  Forms outside of page placeholders (aliases, apphook content) cannot be
+  checked this way; use the form's "login required" option for those
+
+Thanks to Vishal Belbase (@Vishalmbelbase) for responsibly reporting the
+upload and page restriction issues fixed in this release.
+
 0.8.0 (2026-11-07)
 ==================
 

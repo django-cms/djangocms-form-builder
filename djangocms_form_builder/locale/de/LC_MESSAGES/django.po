@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-10 13:40+0200\n"
+"POT-Creation-Date: 2026-12-31 20:47+0100\n"
 "PO-Revision-Date: 2023-01-24 13:42+0000\n"
 "Last-Translator: Fabian Braun <fsbraun@gmx.de>, 2025\n"
 "Language-Team: German (https://app.transifex.com/divio/teams/58664/de/)\n"
@@ -25,71 +25,71 @@ msgstr ""
 msgid "No forms registered"
 msgstr "Keine Formulare registriert"
 
-#: actions.py:53
+#: actions.py:52
 msgid "No actions registered"
 msgstr "Keine Aktionen registriert"
 
-#: actions.py:151
+#: actions.py:150
 msgid "Save form submission"
 msgstr "Formulareinsendungen speichern"
 
-#: actions.py:226
+#: actions.py:232
 #, python-format
 msgid "Please replace \"%s\" by a valid email address."
 msgstr "Bitte \"%s\" durch eine gültige Email-Adresse ersetzen."
 
-#: actions.py:240
+#: actions.py:246
 msgid "Send email"
 msgstr "Mail senden"
 
-#: actions.py:243
+#: actions.py:249
 #, python-format
 msgid "%(form_name)s form submission"
 msgstr "%(form_name)s: Einsendung erhalten"
 
-#: actions.py:246
+#: actions.py:252
 msgid "Mail recipients"
 msgstr "Empfänger"
 
-#: actions.py:252
+#: actions.py:258
 msgid "Space or newline separated list of email addresses."
 msgstr ""
 "Liste der Email-Empfänger, durch Leerzeichen oder Zeilensprung voneinander "
 "getrennt"
 
-#: actions.py:257
+#: actions.py:263
 msgid "Mail template set"
 msgstr "Email-Vorlagen"
 
-#: actions.py:325
+#: actions.py:331
 msgid "Success message"
 msgstr "Erfolgsnachricht"
 
-#: actions.py:335
+#: actions.py:341
 msgid "Message"
 msgstr "Nachricht"
 
-#: actions.py:337
+#: actions.py:343
 msgid "<p>Thank you for your submission.</p>"
 msgstr "<p>Vielen Dank für Deine Einsendung.</p>"
 
-#: actions.py:360
+#: actions.py:366
 msgid "Redirect after submission"
 msgstr "Weiterleitung nach Einsendung"
 
-#: actions.py:370
+#: actions.py:376
 msgid "Link"
 msgstr "Link"
 
-#: actions.py:402
+#: actions.py:408
 msgid "Send confirmation email to submitter"
 msgstr "Bestätigungs-Email an Absender senden"
 
-#: actions.py:409
+#: actions.py:415
 msgid "Confirmation mail template set"
 msgstr "Vorlagen für Bestätigungs-Email"
 
-#: admin.py:53
+#: admin.py:57
 msgid "Uploaded files"
 msgstr "Hochgeladene Dateien"
 
@@ -101,21 +101,21 @@ msgstr "Form-Builder"
 msgid "No content in response form"
 msgstr "Kein Inhalt im Antwort-Formular"
 
-#: cms_plugins/ajax_plugins.py:263 entry_model.py:40 forms.py:101 models.py:24
-#: models.py:27
+#: cms_plugins/ajax_plugins.py:264 entry_model.py:40 forms.py:117 models.py:25
+#: models.py:28
 msgid "Form"
 msgstr "Formular"
 
-#: cms_plugins/ajax_plugins.py:316
+#: cms_plugins/ajax_plugins.py:317
 msgid "Actions"
 msgstr "Aktionen"
 
-#: cms_plugins/ajax_plugins.py:325 cms_plugins/form_plugins.py:286
-#: models.py:533
+#: cms_plugins/ajax_plugins.py:326 cms_plugins/form_plugins.py:289
+#: models.py:538
 msgid "Captcha"
 msgstr "Captcha"
 
-#: cms_plugins/ajax_plugins.py:331
+#: cms_plugins/ajax_plugins.py:332
 #, python-brace-format
 msgid ""
 "<blockquote style=\"color: var(--error-fg);\">Please get a public and secret "
@@ -131,8 +131,8 @@ msgstr ""
 "<code>RECAPTCHA_PRIVATE_KEY</code> verfügbar sind. Ohne Schlüssel kann keine "
 "Captcha-Überprüfung durchgeführt werden.</blockquote>"
 
-#: cms_plugins/form_plugins.py:16 cms_plugins/form_plugins.py:213
-#: cms_plugins/form_plugins.py:264 cms_plugins/form_plugins.py:287
+#: cms_plugins/form_plugins.py:16 cms_plugins/form_plugins.py:216
+#: cms_plugins/form_plugins.py:267 cms_plugins/form_plugins.py:290
 msgid "Forms"
 msgstr "Formulare"
 
@@ -140,51 +140,51 @@ msgstr "Formulare"
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: cms_plugins/form_plugins.py:72
+#: cms_plugins/form_plugins.py:75
 msgid "Text"
 msgstr "Text"
 
-#: cms_plugins/form_plugins.py:80
+#: cms_plugins/form_plugins.py:83
 msgid "Email"
 msgstr "Email"
 
-#: cms_plugins/form_plugins.py:87
+#: cms_plugins/form_plugins.py:90
 msgid "URL"
 msgstr "URL"
 
-#: cms_plugins/form_plugins.py:94
+#: cms_plugins/form_plugins.py:97
 msgid "Decimal"
 msgstr "Dezimalzahl"
 
-#: cms_plugins/form_plugins.py:102
+#: cms_plugins/form_plugins.py:105
 msgid "Integer"
 msgstr "Ganze Zahl"
 
-#: cms_plugins/form_plugins.py:110
+#: cms_plugins/form_plugins.py:113
 msgid "Textarea"
 msgstr "Textfeld"
 
-#: cms_plugins/form_plugins.py:121
+#: cms_plugins/form_plugins.py:124
 msgid "Date"
 msgstr "Datum"
 
-#: cms_plugins/form_plugins.py:128
+#: cms_plugins/form_plugins.py:131
 msgid "Date and time"
 msgstr "Datum und Uhrzeit"
 
-#: cms_plugins/form_plugins.py:135
+#: cms_plugins/form_plugins.py:138
 msgid "Time"
 msgstr "Uhrzeit"
 
-#: cms_plugins/form_plugins.py:142 models.py:407
+#: cms_plugins/form_plugins.py:145 models.py:412
 msgid "Select"
 msgstr "Auswahl"
 
-#: cms_plugins/form_plugins.py:162 fields.py:54
+#: cms_plugins/form_plugins.py:165 fields.py:54
 msgid "Choices"
 msgstr "Optionen"
 
-#: cms_plugins/form_plugins.py:166
+#: cms_plugins/form_plugins.py:169
 msgid ""
 "Use this field to quick edit choices. Choices can be added (<kbd>+</kbd>), "
 "deleted (<kbd>&times;</kbd>) and updated. On the left side enter the value "
@@ -198,23 +198,23 @@ msgstr ""
 "Text, der dem Nutzer angezeigt wird. Die Reihenfolge der Optionen kann im "
 "Struktur-Baum geändert werden, <b>nachdem die Eingaben gespeichert sind.</b>"
 
-#: cms_plugins/form_plugins.py:212 models.py:455
+#: cms_plugins/form_plugins.py:215 models.py:460
 msgid "Choice"
 msgstr "Option"
 
-#: cms_plugins/form_plugins.py:223 models.py:486
+#: cms_plugins/form_plugins.py:226 models.py:491
 msgid "File upload"
 msgstr "Datei-Upload"
 
-#: cms_plugins/form_plugins.py:231 models.py:504
+#: cms_plugins/form_plugins.py:234 models.py:509
 msgid "Multiple file upload"
 msgstr "Mehrfach-Datei-Upload"
 
-#: cms_plugins/form_plugins.py:242
+#: cms_plugins/form_plugins.py:245
 msgid "Boolean"
 msgstr "Ja/Nein-Feld"
 
-#: cms_plugins/form_plugins.py:263 models.py:527
+#: cms_plugins/form_plugins.py:266 models.py:532
 msgid "Submit button"
 msgstr "Absende-Button"
 
@@ -254,7 +254,7 @@ msgstr "Formular-Einträge"
 msgid "User"
 msgstr "Nutzer"
 
-#: entry_model.py:177
+#: entry_model.py:217
 msgid "User-entered data"
 msgstr "Nutzer-Eingaben"
 
@@ -277,6 +277,11 @@ msgstr "HTML-Tag"
 #: fields.py:93
 msgid "Select the HTML tag to be used."
 msgstr "HTML-Tag auswählen, der genutzt werden soll."
+
+#: file_validation.py:68 file_validation.py:117
+#, python-format
+msgid "File \"%(name)s\": Upload denied by site security policy"
+msgstr "Datei \"%(name)s\": Upload durch die Sicherheitsrichtlinie der Website abgelehnt"
 
 #: file_validation_validators.py:36
 #, python-format
@@ -325,35 +330,35 @@ msgstr ""
 "Die Datei \"%(name)s\" hat einen nicht erlaubten Typ (%(mime)s). Erlaubte "
 "Typen: %(allowed)s."
 
-#: forms.py:39
+#: forms.py:41
 msgid "Please login before submitting this form."
 msgstr "Bitte zuerst anmelden. Dann kann das Formular abgeschickt werden."
 
-#: forms.py:52
+#: forms.py:68
 msgid "Action not available any more"
 msgstr "Aktion nicht mehr verfügbar."
 
-#: forms.py:57
+#: forms.py:73
 msgid "Rate limit reached"
 msgstr "Limit erreicht"
 
-#: forms.py:61
+#: forms.py:77
 msgid "No action registered"
 msgstr "Keine Aktionen registriert"
 
-#: forms.py:106
+#: forms.py:122
 msgid "Form identifier"
 msgstr "Formular-Bezeichner"
 
-#: forms.py:112
+#: forms.py:128
 msgid "Slug that allows to uniquely identify forms."
 msgstr "Bezeichner, der ein Formular eindeutig identifiziert."
 
-#: forms.py:115 models.py:42
+#: forms.py:131 models.py:43
 msgid "Login required to submit form"
 msgstr "Anmeldung notwendig, um Formular abzusenden"
 
-#: forms.py:119 models.py:46
+#: forms.py:135 models.py:47
 msgid ""
 "To avoid issues with user experience use this type of form only on pages, "
 "which require login."
@@ -361,50 +366,50 @@ msgstr ""
 "Um Probleme mit der Nutzererfahrung zu vermeiden, bitte nur auf Seiten "
 "nutzen, die angemeldete Nutzer voraussetzen."
 
-#: forms.py:125 models.py:51
+#: forms.py:141 models.py:52
 msgid "User can reopen form"
 msgstr "Nutzer kann Formular wieder öffnen"
 
-#: forms.py:128 models.py:53
+#: forms.py:144 models.py:54
 msgid "Requires \"Login required\" to be checked to work."
 msgstr "Benötigt \"Anmeldung notwendig, um Formular abzusenden\"."
 
-#: forms.py:132 models.py:60
+#: forms.py:148 models.py:61
 msgid "Margin between fields"
 msgstr "Abstand zwischen Feldern"
 
-#: forms.py:139 models.py:56
+#: forms.py:155 models.py:57
 msgid "Floating labels"
 msgstr "Fließende Feldbezeichnungen"
 
-#: forms.py:145 models.py:66
+#: forms.py:161 models.py:67
 msgid "Actions to be taken after form submission"
 msgstr "Aktionen nach erfolgreicher Formular-Abgabe"
 
-#: forms.py:153
+#: forms.py:169
 msgid "Captcha widget"
 msgstr "Captcha-Element"
 
-#: forms.py:159 models.py:89
+#: forms.py:176 models.py:91
 #, python-brace-format
 msgid ""
 "Read more in the <a href=\"{link}\" target=\"_blank\">documentation</a>."
 msgstr "Mehr in der <a href=\"{link}\" target=\"_blank\">Dokumentation</a>."
 
-#: forms.py:164 models.py:94
+#: forms.py:183 models.py:98
 msgid "Minimum score requirement"
 msgstr "Minimaler Bewertung durch ReCaptcha"
 
-#: forms.py:170 models.py:100
+#: forms.py:189 models.py:104
 msgid "Only for reCaptcha v3: Minimum score required to accept challenge."
 msgstr ""
 "Nur für ReCaptcha V3: Minimale Bewertung, damit das Formular angenommen wird."
 
-#: forms.py:174 models.py:104
+#: forms.py:193 models.py:108
 msgid "Recaptcha configuration parameters"
 msgstr "ReCaptcha-Konfiguration"
 
-#: forms.py:177 models.py:107
+#: forms.py:197 models.py:112
 #, python-brace-format
 msgid ""
 "The reCAPTCHA widget supports several <a href=\"{attr_link}\" "
@@ -421,19 +426,19 @@ msgstr ""
 "Dies API-Parameter als Attribute hinzufügen, z.B. <code>hl</code> um die "
 "Sprache einzustellen."
 
-#: forms.py:213
+#: forms.py:233
 msgid "Please provide a form name to be able to evaluate form submissions."
 msgstr ""
 "Bitte einen eindeutigen Formularnamen angeben, um die Formulare auswerten zu "
 "können."
 
-#: forms.py:228
+#: forms.py:248
 msgid "Please select \"Save form submission\" to allow users to reopen forms."
 msgstr ""
 "Bitte \"Formulareinsendungen speichern\" wählen, damit Nutzer Formulare "
 "wieder öffnen können."
 
-#: forms.py:231
+#: forms.py:251
 msgid ""
 "Please select the action \"Save form submission\" to allow users to reopen "
 "forms."
@@ -441,7 +446,7 @@ msgstr ""
 "Bitte die Aktion \"Formulareinsendungen speichern\" wählen, damit Nutzer "
 "Formulare wieder öffnen können."
 
-#: forms.py:239
+#: forms.py:259
 msgid ""
 "No form action to save form contents available. Users will not be able to "
 "reopen a form."
@@ -449,142 +454,142 @@ msgstr ""
 "Keine Aktion zur Speicherung der Formularinhalte verfügbar. Nutzer werden "
 "abgesendete Formular nicht wieder öffnen können."
 
-#: forms.py:248
+#: forms.py:268
 msgid ""
 "At least one action needs to be selected for the form to have an effect."
 msgstr ""
 "Mindestens eine Aktion muss ausgewählt werden, damit das Absenden eines "
 "Formulars auch einen Effekt haben kann."
 
-#: forms.py:257
+#: forms.py:277
 #, python-format
 msgid "Users can only reopen forms if they are logged in. %(remedy)s"
 msgstr ""
 "Nutzer können Formulare nur dann wieder öffnen, wenn sie angemeldet sind. "
 "%(remedy)s"
 
-#: forms.py:261
+#: forms.py:281
 msgid "Either enable this."
 msgstr "Entweder diese anwählen."
 
-#: forms.py:262
+#: forms.py:282
 msgid "Or disable this."
 msgstr "Oder dieses nicht anwählen."
 
-#: forms.py:282
+#: forms.py:302
 msgid "This name is reserved. Please chose a different one."
 msgstr "Dieser Name ist reserviert. Bitte einen anderen auswählen."
 
-#: forms.py:304
+#: forms.py:324
 msgid "Field name"
 msgstr "Feldname"
 
-#: forms.py:306
+#: forms.py:326
 msgid ""
 "Internal field name consisting of letters, numbers, underscores or hyphens"
 msgstr ""
 "Interner Feldname bestehend aus Buchstaben, Ziffern, Unterstrich oder "
 "Bindestrich"
 
-#: forms.py:312
+#: forms.py:332
 msgid "Label"
 msgstr "Beschriftung"
 
-#: forms.py:314
+#: forms.py:334
 msgid "Field label shown to the user describing the entity to be entered"
 msgstr ""
 "Feldbeschreibung für den Nutzer, die beschreibt, was eingegeben werden soll."
 
-#: forms.py:319
+#: forms.py:339
 msgid "Placeholder"
 msgstr "Platzhalter"
 
-#: forms.py:320
+#: forms.py:340
 msgid "Example input shown muted in an empty field"
 msgstr "Beispieleingabe, die grau in einem leeren Feld angezeigt wird."
 
-#: forms.py:324
+#: forms.py:344
 msgid "Required"
 msgstr "Notwendig"
 
-#: forms.py:328
+#: forms.py:348
 msgid "If selected form will not accept submissions with with empty data"
 msgstr ""
 "Wenn ausgewählt kann das Formular nicht mit leeren Daten abgeschickt werden."
 
-#: forms.py:332
+#: forms.py:352
 msgid "Help text"
 msgstr "Hilfetext"
 
-#: forms.py:335
+#: forms.py:355
 msgid "Help text shown below the field."
 msgstr "Der Hilfetext wird unterhalb des Formularfelds gezeigt."
 
-#: forms.py:351 forms.py:440
+#: forms.py:371 forms.py:460
 msgid "Minimum text length"
 msgstr "Minimale Textlänge"
 
-#: forms.py:356 forms.py:445
+#: forms.py:376 forms.py:465
 msgid "Maximum text length"
 msgstr "Maximale Textlänge"
 
-#: forms.py:386 forms.py:412
+#: forms.py:406 forms.py:432
 msgid "Minimum value"
 msgstr "Minimaler Wert"
 
-#: forms.py:391 forms.py:417
+#: forms.py:411 forms.py:437
 msgid "Maximum value"
 msgstr "Maximaler Wert"
 
-#: forms.py:394
+#: forms.py:414
 msgid "Decimal places"
 msgstr "Anzahl Dezimalstellen"
 
-#: forms.py:433
+#: forms.py:453
 msgid "Rows"
 msgstr "Zeilen"
 
-#: forms.py:437
+#: forms.py:457
 msgid "Defines the vertical size of the text area in number of rows."
 msgstr "Legt die vertikale Größe des Textfeldes in Anzahl Zeilen fest."
 
-#: forms.py:458 forms.py:468 forms.py:478
+#: forms.py:478 forms.py:488 forms.py:498
 msgid "Not visible on most browsers."
 msgstr "Auf den meisten Browsern nicht sichtbar"
 
-#: forms.py:497
+#: forms.py:517
 msgid "Selection type"
 msgstr "Art der Auswahl"
 
-#: forms.py:517
+#: forms.py:537
 msgid ""
 "For a required multiple choice fild select the <b>list</b> selection type."
 msgstr ""
 "Bitte <b>Listenauswahl</b> für ein benötigtes Mehrfachauswahl-Feld wählen."
 
-#: forms.py:521
+#: forms.py:541
 msgid "Checkbox multiple choice field <b>must not be required</b>."
 msgstr ""
 "Eine Mehrfachauswahl mit Auswahlhaken <b>darf nicht als notwendig</b> "
 "markiert werden."
 
-#: forms.py:539 templates/djangocms_form_builder/mails/default/mail_html.html:8
+#: forms.py:559 templates/djangocms_form_builder/mails/default/mail_html.html:8
 msgid "Value"
 msgstr "Wert"
 
-#: forms.py:541
+#: forms.py:561
 msgid "Stored in database if the choice is selected."
 msgstr "Wird in der Datenbank gespeichert, wenn die Auswahl getroffen wird."
 
-#: forms.py:544
+#: forms.py:564
 msgid "Display text"
 msgstr "Anzeigter Text"
 
-#: forms.py:546
+#: forms.py:566
 msgid "Representation of choice displayed to the user."
 msgstr "Beschriftung der Option für den Nutzer"
 
-#: forms.py:551
+#: forms.py:571
 msgid ""
 "Uploaded files are stored via Django file storage. With default_storage, "
 "anyone who knows or guesses the URL can access them. Set "
@@ -596,11 +601,11 @@ msgstr ""
 "Für vertrauliche Anhänge DJANGOCMS_FORM_BUILDER_FILE_FIELD_STORAGE auf einen "
 "privaten Speicher setzen."
 
-#: forms.py:568 forms.py:608
+#: forms.py:588 forms.py:628
 msgid "Validation presets"
 msgstr "Prüfregeln"
 
-#: forms.py:572
+#: forms.py:592
 msgid ""
 "Choose a rule to control which file types or sizes users can upload. Leave "
 "empty to allow all files permitted by default."
@@ -609,11 +614,11 @@ msgstr ""
 "werden dürfen. Leer lassen, um alle standardmäßig erlaubten Dateien "
 "zuzulassen."
 
-#: forms.py:598
+#: forms.py:618
 msgid "Max files"
 msgstr "Maximale Anzahl Dateien"
 
-#: forms.py:603
+#: forms.py:623
 msgid ""
 "Allowing to upload too many files may crash your website (denial of service "
 "attack)."
@@ -621,7 +626,7 @@ msgstr ""
 "Zu viele erlaubte Dateien können die Website zum Absturz bringen (Denial-of-"
 "Service-Angriff)."
 
-#: forms.py:613
+#: forms.py:633
 msgid ""
 "Choose a rule to control which file types or sizes users can upload. Leave "
 "empty to allow all files permitted by default (applied to each uploaded file "
@@ -631,19 +636,19 @@ msgstr ""
 "werden dürfen. Leer lassen, um alle standardmäßig erlaubten Dateien "
 "zuzulassen (wird der Reihe nach auf jede hochgeladene Datei angewendet)."
 
-#: forms.py:639
+#: forms.py:659
 msgid "Layout"
 msgstr "Layout"
 
-#: forms.py:643
+#: forms.py:663
 msgid "Checkbox"
 msgstr "Auswahlkästchen"
 
-#: forms.py:643
+#: forms.py:663
 msgid "Switch"
 msgstr "Schalter"
 
-#: forms.py:651
+#: forms.py:671
 msgid ""
 "If checked, the form can only be submitted if the checkbox is checked or the "
 "switch set to on."
@@ -651,16 +656,16 @@ msgstr ""
 "Wenn aktiviert kann das Formular nur dann abgeschickt werden, wenn die "
 "Auswahlbox ausgewählt oder der Schalter auf \"an\" gestellt ist."
 
-#: forms.py:667
+#: forms.py:687
 msgid "Button label"
 msgstr "Bezeichnung der Schaltfläche"
 
-#: forms.py:668 templates/djangocms_form_builder/bootstrap5/form.html:11
+#: forms.py:688 settings.py:105
 #: templates/djangocms_form_builder/bootstrap5/widgets/submit.html:1
 msgid "Submit"
 msgstr "Absenden"
 
-#: forms.py:673
+#: forms.py:693
 msgid "Button context"
 msgstr "Kontext"
 
@@ -672,59 +677,59 @@ msgstr "Primär"
 msgid "Secondary"
 msgstr "Sekundär"
 
-#: models.py:33
+#: models.py:34
 msgid "Form name"
 msgstr "Formularname"
 
-#: models.py:83
+#: models.py:84
 msgid "captcha widget"
 msgstr "Captcha-Element"
 
-#: models.py:133
+#: models.py:138
 msgid "Form field item"
 msgstr "Formular-Feld"
 
-#: models.py:209
+#: models.py:214
 msgid "Character field"
 msgstr "Zeichenkette"
 
-#: models.py:227
+#: models.py:232
 msgid "Email field"
 msgstr "Email"
 
-#: models.py:243
+#: models.py:248
 msgid "URL field"
 msgstr "URL-Feld"
 
-#: models.py:259
+#: models.py:264
 msgid "Decimal field"
 msgstr "Dezimalfeld"
 
-#: models.py:304
+#: models.py:309
 msgid "Integer field"
 msgstr "Ganzzahliges Feld"
 
-#: models.py:320
+#: models.py:325
 msgid "Text field"
 msgstr "Textfeld"
 
-#: models.py:342
+#: models.py:347
 msgid "Date field"
 msgstr "Datumsfeld"
 
-#: models.py:361
+#: models.py:366
 msgid "Date and time field"
 msgstr "Datums- und Uhrzeitfeld"
 
-#: models.py:388
+#: models.py:393
 msgid "Time field"
 msgstr "Uhrzeitfeld"
 
-#: models.py:410
+#: models.py:415
 msgid "No selection"
 msgstr "Keine Auswahl"
 
-#: models.py:470
+#: models.py:475
 msgid "Boolean field"
 msgstr "Ja/Nein-Feld"
 
@@ -792,17 +797,17 @@ msgstr "user agent"
 msgid "referer"
 msgstr "referer"
 
-#: upload_form_fields.py:47
+#: upload_form_fields.py:49
 msgid "This field could not be validated. Contact the site administrator."
 msgstr ""
 "Dieses Feld konnte nicht überprüft werden. Bitte den Administrator der "
 "Website kontaktieren."
 
-#: upload_form_fields.py:102
+#: upload_form_fields.py:106
 msgid "This field is required."
 msgstr "Dieses Feld ist erforderlich."
 
-#: upload_form_fields.py:104
+#: upload_form_fields.py:108
 #, python-format
 msgid ""
 "Too many files in \"%(field)s\": at most %(max)s allowed, but %(count)s were "

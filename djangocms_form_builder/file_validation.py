@@ -17,12 +17,16 @@ Callables should raise :exc:`FileValidationError` on failure. The runner rewinds
 file with ``seek(0)`` after each preset.
 """
 
+import logging
 import mimetypes
+import os
 import typing
 
+from django.apps import apps
 from django.conf import settings as django_settings
 from django.core.exceptions import ImproperlyConfigured, ValidationError
 from django.utils.module_loading import import_string
+from django.utils.translation import gettext as _
 
 if typing.TYPE_CHECKING:
     from django.core.files.uploadedfile import UploadedFile
@@ -30,9 +34,95 @@ if typing.TYPE_CHECKING:
 
     User = typing.Any
 
+logger = logging.getLogger(__name__)
+
 
 class FileValidationError(ValidationError):
     """Rejected upload from a form builder file field preset."""
+
+
+#: MIME types refused by :func:`deny_active_content`, mirroring the defaults of
+#: django-filer's ``FILE_VALIDATORS``: document formats a browser renders - and
+#: whose scripts it runs - in the origin the file is served from, plus
+#: ``application/octet-stream`` for files whose type cannot be told from the name.
+DENIED_UPLOAD_MIME_TYPES = frozenset(
+    {
+        "text/html",
+        "application/xhtml+xml",
+        "application/xml",
+        "text/xml",
+        "application/xslt+xml",
+        "image/svg+xml",
+        "application/octet-stream",
+    }
+)
+
+
+def deny_active_content(file_name, file, owner, mime_type) -> None:
+    """
+    Built-in upload validator (django-filer signature), used when django-filer
+    is not installed. Unlike filer it cannot sanitize SVG, so SVG is refused.
+    """
+    if (mime_type or "application/octet-stream") in DENIED_UPLOAD_MIME_TYPES:
+        raise FileValidationError(
+            _('File "%(name)s": Upload denied by site security policy')
+            % {"name": file_name},
+            code="upload_denied",
+        )
+
+
+def get_upload_validator() -> typing.Callable[..., None]:
+    """
+    The validator every upload has to pass, with or without presets. It has
+    django-filer's signature ``(file_name, file, owner, mime_type)``.
+
+    * ``DJANGOCMS_FORM_BUILDER_FILE_UPLOAD_VALIDATOR`` (dotted path), if set;
+    * else django-filer's ``validate_upload`` if filer is installed, so form
+      uploads follow the same policy (``FILER_*`` settings) as the media library;
+    * else :func:`deny_active_content`.
+    """
+    path = getattr(
+        django_settings, "DJANGOCMS_FORM_BUILDER_FILE_UPLOAD_VALIDATOR", None
+    )
+    if path:
+        return import_string(path)
+    if apps.is_installed("filer"):
+        try:
+            from filer.validation import validate_upload
+        except ImportError:  # filer versions without upload validation
+            pass
+        else:
+            return validate_upload
+    return deny_active_content
+
+
+def validate_upload(uploaded_file: "UploadedFile", *, user=None) -> None:
+    """
+    Run the upload validator (see :func:`get_upload_validator`) on a file.
+
+    The MIME type is always derived from the file name, never from what the
+    client claims: the name is what decides how the stored file is served.
+    A validator may rewrite the file (filer sanitizes SVG); size and position
+    are brought back in line afterwards.
+    """
+    name = getattr(uploaded_file, "name", "") or ""
+    mime_type = mimetypes.guess_type(name)[0] or "application/octet-stream"
+    try:
+        get_upload_validator()(name, uploaded_file, user, mime_type)
+    except ValidationError:
+        raise
+    except Exception as exc:
+        logger.exception("Upload validator failed for %s", name)
+        raise FileValidationError(
+            _('File "%(name)s": Upload denied by site security policy')
+            % {"name": name},
+            code="upload_denied",
+        ) from exc
+    try:
+        uploaded_file.size = uploaded_file.seek(0, os.SEEK_END)
+    except (AttributeError, OSError, ValueError, TypeError):
+        pass
+    uploaded_file.seek(0)
 
 
 def get_validation_preset_registry():

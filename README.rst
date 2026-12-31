@@ -239,6 +239,12 @@ Recommendations for public forms
    ``DJANGOCMS_FORM_BUILDER_RATE_LIMITS`` and watch the
    ``djangocms_form_builder.rate_limit`` logger.
 
+-  **Do not rely on page restrictions to protect a form.** Forms post to an
+   endpoint of their own. Page view restrictions and a page's login requirement
+   are enforced there only for forms placed directly in a page's placeholders,
+   not for forms in aliases or in content rendered by an apphook. Use the
+   form's "Login required to submit form" option if a form must not be public.
+
 
 Configuring Altcha CAPTCHA
 ==========================
@@ -308,6 +314,16 @@ Sending Files
    who knows or guesses their URL (a UUID in the filename only makes guessing
    harder). Configure ``DJANGOCMS_FORM_BUILDER_FILE_FIELD_STORAGE`` to a private
    storage backend when forms may collect sensitive attachments.
+
+.. warning::
+
+   Uploaded files are untrusted content. Every upload is checked by
+   django-filer's upload validation if filer is installed, or by a built-in
+   equivalent otherwise (see ``DJANGOCMS_FORM_BUILDER_FILE_UPLOAD_VALIDATOR``):
+   by default HTML and XML documents and files of unknown type are refused. The
+   admin serves uploads as downloads only. Still, restrict upload fields with
+   validation presets and prefer serving uploads from a separate domain or a
+   private storage.
 
 File Upload and Multiple File Upload fields use
 ``django.core.files.storage.default_storage`` by default, but you can specify an

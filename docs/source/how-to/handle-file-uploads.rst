@@ -32,6 +32,39 @@ the URL that is stored with the entry, and for deleting files again.
 Restrict what may be uploaded
 =============================
 
+Every upload first has to pass an *upload validator*, with or without presets -
+a preset cannot lift it. Its job is to keep out files a browser would render as
+markup or run as script when they are served from your own domain.
+
+* If `django-filer <https://github.com/django-cms/django-filer>`_ is installed,
+  its upload validation is used. Form uploads then follow the policy of your
+  media library, including your ``FILER_ADD_FILE_VALIDATORS``,
+  ``FILER_REMOVE_FILE_VALIDATORS`` and ``FILER_MIME_TYPE_WHITELIST`` settings.
+  By default this refuses HTML and XML documents and files of unknown type,
+  and sanitizes SVG.
+* Without django-filer a built-in validator applies the same defaults, except
+  that SVG is refused rather than sanitized.
+
+The file type is derived from the file name, never from the content type the
+client sends. To use a validator of your own, point the setting at a function
+with django-filer's validator signature:
+
+.. code-block:: python
+
+   DJANGOCMS_FORM_BUILDER_FILE_UPLOAD_VALIDATOR = "myapp.upload_rules.validate"
+
+
+   def validate(file_name, file, owner, mime_type):
+       if mime_type not in {"application/pdf", "image/png", "image/jpeg"}:
+           raise ValidationError("Only PDF, PNG and JPEG files are accepted.")
+
+.. warning::
+
+   The upload validator is a safety net, not a policy. A field without a
+   validation preset accepts every file type the validator lets through. Define
+   presets for the types you expect, and do not serve uploads from the domain
+   your admin runs on if you can avoid it.
+
 Which files are acceptable is a project decision, so the rules live in your
 settings and editors only pick one of them per field. A rule ("preset") points
 at a function of yours:
@@ -101,6 +134,15 @@ Django's settings, which apply to all uploads regardless of any preset:
 
 See the `Django file upload documentation
 <https://docs.djangoproject.com/en/stable/topics/http/file-uploads/>`_.
+
+Open uploads in the admin
+=========================
+
+The form entry admin lists the files of an entry under **Uploaded files**. The
+links do not point at the storage URL: files are streamed through the admin as
+downloads, to users who may view the entry. This works with private storage
+backends too, and it means an uploaded file is never opened inside the admin's
+own origin.
 
 Know when files are deleted
 ===========================

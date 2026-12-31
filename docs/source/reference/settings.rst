@@ -149,6 +149,15 @@ File uploads
    ``django.core.files.storage.default_storage``, which usually makes uploads
    publicly readable.
 
+``DJANGOCMS_FORM_BUILDER_FILE_UPLOAD_VALIDATOR``
+   Dotted path of the validator every upload has to pass, independent of
+   presets. Called as ``validator(file_name, file, owner, mime_type)`` - the
+   signature of django-filer's validators - with a MIME type guessed from the
+   file name; raises ``ValidationError`` to reject. Default ``None``:
+   ``filer.validation.validate_upload`` if django-filer is installed, else
+   ``djangocms_form_builder.file_validation.deny_active_content``. Read on each
+   use.
+
 ``DJANGOCMS_FORM_BUILDER_FILE_VALIDATION_PRESETS``
    Named validation rules offered in the upload plugins. Default ``{}``, read on
    each use. Format in :doc:`file-validation`.
